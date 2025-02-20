@@ -106,6 +106,49 @@ Table orders {
 }
 
 
-
-
 ```
+
+
+1. Database Schema Relationships
+Users
+Role:
+This table stores each user's profile and authentication details.
+Relationships:
+One-to-Many: A single user can have multiple portfolios and multiple watchlists.
+Portfolios
+Role:
+A portfolio represents an investment account for a user. It holds cash and a collection of investments.
+Relationships:
+Many-to-One: Each portfolio belongs to one user.
+One-to-Many: Each portfolio can have multiple holdings and orders.
+Stocks
+Role:
+This table holds information about each stock (like ticker symbol, company name, and market price) and is updated in real time from an external market data API.
+Relationships:
+Referenced By:
+Holdings: Which record how many shares of a given stock a portfolio owns.
+Orders: Which specify which stock is being bought or sold.
+Watchlist Stocks: (via a join table) to show which stocks are being tracked on a watchlist.
+Holdings
+Role:
+A holding is the connection between a portfolio and a stock. It represents the amount of a particular stock owned in that portfolio and the average price at which it was purchased.
+Relationships:
+Many-to-One:
+Each holding belongs to one portfolio.
+Each holding references one stock.
+Watchlists & Watchlist Stocks
+Role:
+A watchlist is a user-curated list of stocks they want to monitor.
+The watchlist_stocks table (or join slice in the Redux state) connects a watchlist to the stocks it contains.
+Relationships:
+One-to-Many (via join):
+Each watchlist belongs to one user.
+A watchlist can include many stocks.
+A stock can be in many watchlists.
+Orders
+Role:
+Orders record both immediate transactions and scheduled trades. They capture details like order type (buy/sell), quantity, and execution details.
+Relationships:
+Many-to-One:
+Each order is tied to one portfolio (and therefore to the owning user).
+Each order is associated with one stock (the asset being traded).
