@@ -107,7 +107,7 @@ Table orders {
 
 
 ```
-```text
+```Rdoc
 
 1. Database Schema Relationships
 Users
