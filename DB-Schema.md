@@ -107,7 +107,7 @@ Table orders {
 
 
 ```
-```Markdown
+```text
 
 1. Database Schema Relationships
 Users
