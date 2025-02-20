@@ -109,8 +109,6 @@ Table orders {
 ```
 #### **Headings**  
 
-```markdown
-
 # 1. Database Schema Relationships
 ## Users
 # Role:
