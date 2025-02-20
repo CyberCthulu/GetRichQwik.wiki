@@ -107,7 +107,7 @@ Table orders {
 
 
 ```
-
+```Markdown
 
 1. Database Schema Relationships
 Users
@@ -152,3 +152,5 @@ Relationships:
 Many-to-One:
 Each order is tied to one portfolio (and therefore to the owning user).
 Each order is associated with one stock (the asset being traded).
+
+```
