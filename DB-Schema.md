@@ -1,6 +1,7 @@
 ![GetRichQwik](https://github.com/user-attachments/assets/4644f87b-7fef-461a-a250-568c85899957)
 
 
+``` SQL
 
 
 Table users {
@@ -103,3 +104,8 @@ Table orders {
 
   Note: 'Unified table for both immediate transactions and scheduled orders'
 }
+
+
+
+
+```
