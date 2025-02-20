@@ -201,7 +201,7 @@ Retrieves all portfolios associated with the logged-in user.
 - **Require Authorization:** Yes (users can only view their own portfolios)
 - **Request:**
   - **Method:** GET  
-  - **Route:** `/api/users/:id/portfolios`  
+  - **Route:** `/api/users/portfolios`  
   - **Body:** None
 - **Successful Response:**
   - **Status Code:** 200  
@@ -479,7 +479,7 @@ Retrieves all holdings (i.e., the stocks owned along with their quantities and a
   - **Body:**
     ```json
     {
-      "message": "Holdings not found for the portfolio"
+      "message": "No Holdings in this portfolio."
     }
     ```
 
@@ -671,7 +671,7 @@ Retrieves all watchlists belonging to the current user.
 - **Require Authentication:** Yes  
 - **Request:**
   - **Method:** GET  
-  - **Route:** `/api/users/:id/watchlists`  
+  - **Route:** `/api/users/watchlists`  
   - **Body:** None
 - **Successful Response:**
   - **Status Code:** 200  
