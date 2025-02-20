@@ -130,26 +130,26 @@
 }
 ```
 
-**Explanation
+#### **Explanation**
 
 
-*session:
+## session:
 Holds the currently authenticated user information.
 
-*users:
+## users:
 Contains user profiles. For each user, we list related portfolio and watchlist IDs.
 
-*portfolios:
+## portfolios:
 Represents each user’s portfolio. Each portfolio has its cash balance, and arrays for associated holding and order IDs.
 
-*stocks:
+## Stocks:
 Stores the details for each stock (pulled from your market data API), including ticker symbols and real-time pricing info.
 
-*holdings:
+## Holdings:
 Tracks the stocks held in a portfolio, including quantity and the average purchase price.
 
-*watchlists:
+## Watchlists:
 Represents a user’s custom watchlist, which is simply an array of stock IDs the user is tracking.
 
-*orders:
+# orders:
 Contains both immediate and scheduled orders with all necessary fields (like order type, status, and timestamps for when the order was submitted versus executed).
