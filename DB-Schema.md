@@ -6,6 +6,8 @@
 
 Table users {
   id int [pk, increment]
+  first_name varchar(50) [not null]
+  last_name varchar(50) [not null]
   username varchar(50) [unique, not null]
   email varchar(100) [unique, not null]
   hashed_password text [not null]
