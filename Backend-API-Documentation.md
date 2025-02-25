@@ -22,7 +22,7 @@ All endpoints below that require a logged-in user will return an error if no val
 
 ### Endpoints That Require Proper Authorization
 
-For endpoints where the current user must have proper permission (for example, only accessing or modifying their own portfolios), if the user lacks the required authorization, the API returns:
+For endpoints where the current user must have proper permission (e.g., only accessing or modifying their own portfolios), if the user lacks the required authorization, the API returns:
 
 **Error Response: Forbidden**
 
@@ -61,6 +61,7 @@ Returns details of the currently logged-in user.
         "last_name": "Doe",
         "email": "john.doe@example.com",
         "username": "johndoe",
+        "cash_balance": 100000.00,
         "created_at": "2025-01-23T12:00:00",
         "updated_at": "2025-01-23T12:00:00"
       }
@@ -213,7 +214,7 @@ Retrieves all portfolios associated with the logged-in user.
           "id": 1,
           "user_id": 1,
           "name": "Main Portfolio",
-          "cash_balance": 100000.00,
+          "portfolio_balance": 100000.00,
           "holdings": ["1", "2"],
           "orders": ["1"],
           "created_at": "2025-01-23T12:05:00",
@@ -233,7 +234,7 @@ Retrieves all portfolios associated with the logged-in user.
 
 ### Create a New Portfolio
 
-Creates a new portfolio for the logged-in user.
+Creates a new portfolio for the logged-in user. Note that funds allocated to a portfolio are drawn from the user's central cash_balance.
 
 - **Require Authentication:** Yes  
 - **Request:**
@@ -244,7 +245,7 @@ Creates a new portfolio for the logged-in user.
     ```json
     {
       "name": "Investment Portfolio",
-      "cash_balance": 100000.00
+      "portfolio_balance": 100000.00
     }
     ```
 - **Successful Response:**
@@ -256,7 +257,7 @@ Creates a new portfolio for the logged-in user.
         "id": 3,
         "user_id": 1,
         "name": "Investment Portfolio",
-        "cash_balance": 100000.00,
+        "portfolio_balance": 100000.00,
         "holdings": [],
         "orders": [],
         "created_at": "2025-02-01T10:00:00",
@@ -272,14 +273,14 @@ Creates a new portfolio for the logged-in user.
       "message": "Validation error",
       "errors": {
         "name": "Portfolio name is required",
-        "cash_balance": "Cash balance must be a non-negative number"
+        "portfolio_balance": "Portfolio balance must be a non-negative number"
       }
     }
     ```
 
 ### Update a Portfolio
 
-Updates the details of an existing portfolio (e.g., renaming, adjusting cash balance).
+Updates the details of an existing portfolio (e.g., renaming or adjusting portfolio_balance).
 
 - **Require Authentication:** Yes  
 - **Request:**
@@ -290,7 +291,7 @@ Updates the details of an existing portfolio (e.g., renaming, adjusting cash bal
     ```json
     {
       "name": "Main Portfolio - Updated",
-      "cash_balance": 105000.00
+      "portfolio_balance": 105000.00
     }
     ```
 - **Successful Response:**
@@ -302,7 +303,7 @@ Updates the details of an existing portfolio (e.g., renaming, adjusting cash bal
         "id": 1,
         "user_id": 1,
         "name": "Main Portfolio - Updated",
-        "cash_balance": 105000.00,
+        "portfolio_balance": 105000.00,
         "holdings": ["1", "2"],
         "orders": ["1"],
         "created_at": "2025-01-23T12:05:00",
@@ -321,7 +322,7 @@ Updates the details of an existing portfolio (e.g., renaming, adjusting cash bal
 
 ### Delete a Portfolio
 
-Deletes an existing portfolio (usually allowed only if there are no active holdings or pending orders).
+Deletes an existing portfolio (typically allowed only if there are no active holdings or pending orders). Upon deletion, any remaining portfolio_balance should be transferred back to the user's cash_balance.
 
 - **Require Authentication:** Yes  
 - **Request:**
@@ -531,7 +532,7 @@ Retrieves all orders (both immediate and scheduled) for a given portfolio.
 
 ### Create an Order
 
-Creates a new order (buy or sell) for a portfolio. This endpoint is used for both immediate and scheduled orders.
+Creates a new order (buy or sell) for a portfolio. This endpoint is used for both immediate and scheduled orders. Note that the order payload includes a portfolio_id so that the transaction deducts from the correct portfolio_balance.
 
 - **Require Authentication:** Yes  
 - **Request:**
@@ -823,7 +824,3 @@ For any unexpected errors or internal server issues:
 - **Validation:** Proper validation is enforced server-side. Error responses include clear messages and validation errors.
 - **Authorization:** Endpoints affecting user-specific data (e.g., portfolios, orders) check that the current user is permitted to perform the action.
 - **Soft Deletion:** For orders and other entities, soft deletion is implemented (using a `deleted_at` field) rather than permanent deletion.
-
----
-
-This comprehensive documentation outlines all core endpoints for **GetRichQwik** based on our schema and Redux state. It covers user authentication, portfolio management, stock data retrieval, holdings, order management, and watchlist functionality—forming a robust foundation for our Robinhood clone MVP.
