@@ -824,3 +824,6 @@ For any unexpected errors or internal server issues:
 - **Authorization:** Endpoints affecting user-specific data (e.g., portfolios, orders) check that the current user is permitted to perform the action.
 - **Soft Deletion:** For orders and other entities, soft deletion is implemented (using a `deleted_at` field) rather than permanent deletion.
 
+---
+
+This comprehensive documentation outlines all core endpoints for **GetRichQwik** based on our schema and Redux state. It covers user authentication, portfolio management, stock data retrieval, holdings, order management, and watchlist functionality—forming a robust foundation for our Robinhood clone MVP.
