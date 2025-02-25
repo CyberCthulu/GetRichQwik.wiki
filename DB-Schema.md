@@ -1,4 +1,5 @@
-![GetRichQwikSchema](https://github.com/user-attachments/assets/1cb9c279-985a-4503-abdf-530d7d88787e)
+
+![Untitled (1)](https://github.com/user-attachments/assets/4ee6bf80-f1e5-4422-ba5a-3ed80f398882)
 
 
 ``` SQL
