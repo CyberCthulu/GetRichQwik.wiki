@@ -1,5 +1,5 @@
-```json
 
+```json
 {
   "session": {
     "user": {
@@ -8,6 +8,7 @@
       "last_name": "Doe",
       "email": "john.doe@example.com",
       "username": "johndoe",
+      "cash_balance": 100000.00,
       "created_at": "2025-01-23T12:00:00",
       "updated_at": "2025-01-23T12:00:00"
     }
@@ -19,6 +20,7 @@
       "last_name": "Doe",
       "email": "john.doe@example.com",
       "username": "johndoe",
+      "cash_balance": 100000.00,
       "portfolios": ["1"],
       "watchlists": ["1"],
       "created_at": "2025-01-23T12:00:00",
@@ -30,6 +32,7 @@
       "last_name": "Smith",
       "email": "jane.smith@example.com",
       "username": "janesmith",
+      "cash_balance": 50000.00,
       "portfolios": ["2"],
       "watchlists": [],
       "created_at": "2025-01-23T12:10:00",
@@ -41,7 +44,7 @@
       "id": 1,
       "user_id": 1,
       "name": "Main Portfolio",
-      "cash_balance": 100000.00,
+      "portfolio_balance": 100000.00,
       "holdings": ["1", "2"],
       "orders": ["1"],
       "created_at": "2025-01-23T12:05:00",
@@ -51,7 +54,7 @@
       "id": 2,
       "user_id": 2,
       "name": "Tech Investments",
-      "cash_balance": 50000.00,
+      "portfolio_balance": 50000.00,
       "holdings": [],
       "orders": [],
       "created_at": "2025-01-25T09:35:00",
@@ -132,24 +135,23 @@
 
 #### **Explanation**
 
+- **session:**  
+  Holds the currently authenticated user’s information. The user object now includes a `cash_balance` field representing their central available funds.
 
-## session:
-Holds the currently authenticated user information.
+- **users:**  
+  Contains user profiles. Each user now has a `cash_balance` field, along with references (IDs) to their portfolios and watchlists.
 
-## users:
-Contains user profiles. For each user, we list related portfolio and watchlist IDs.
+- **portfolios:**  
+  Each portfolio represents an individual investment account for the user. The field for cash has been renamed to `portfolio_balance` to differentiate it from the user's overall `cash_balance`. This balance is allocated from the user's funds and can be updated or transferred as needed.
 
-## portfolios:
-Represents each user’s portfolio. Each portfolio has its cash balance, and arrays for associated holding and order IDs.
+- **stocks:**  
+  Stores the details for each stock, including real-time data such as market price and last updated timestamp.
 
-## Stocks:
-Stores the details for each stock (pulled from your market data API), including ticker symbols and real-time pricing info.
+- **holdings:**  
+  Tracks the number of shares held in each portfolio along with the average purchase price.
 
-## Holdings:
-Tracks the stocks held in a portfolio, including quantity and the average purchase price.
+- **watchlists:**  
+  Represents user-curated lists of stocks that the user wishes to monitor.
 
-## Watchlists:
-Represents a user’s custom watchlist, which is simply an array of stock IDs the user is tracking.
-
-# orders:
-Contains both immediate and scheduled orders with all necessary fields (like order type, status, and timestamps for when the order was submitted versus executed).
+- **orders:**  
+  Contains details for both immediate and scheduled orders, including order type, quantity, status, and relevant timestamps.
