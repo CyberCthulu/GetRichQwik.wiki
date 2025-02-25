@@ -142,7 +142,7 @@
   Contains user profiles. Each user now has a `cash_balance` field, along with references (IDs) to their portfolios and watchlists.
 
 - **portfolios:**  
-  Each portfolio represents an individual investment account for the user. The field for cash has been renamed to `portfolio_balance` to differentiate it from the user's overall `cash_balance`. This balance is allocated from the user's funds and can be updated or transferred as needed.
+  Each portfolio represents an individual investment account for the user. The cash field has been renamed to `portfolio_balance` to differentiate it from the user's overall `cash_balance`. This balance is allocated from the user's funds and can be updated or transferred as needed.
 
 - **stocks:**  
   Stores the details for each stock, including real-time data such as market price and last updated timestamp.
