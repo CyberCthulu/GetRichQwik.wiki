@@ -108,9 +108,11 @@ The mock trading logic is encapsulated in the orders flows. Buying is initiated 
   - **Features:**  
     - Choose between an immediate (market) order or a scheduled (limit) order by entering a target price and scheduled time.
     - Enter the quantity.
+    - **Select Portfolio:**  
+      The user can choose which portfolio the transaction will use—ensuring that the correct cash balance is applied.
   - **Routes:**
     - `POST /orders`  
-      _Submits the new order (order_type: "buy", with optional target_price and scheduled_time)._
+      _Submits the new order (order_type: "buy", with optional target_price and scheduled_time, along with portfolio_id)._
 - **Order Confirmation Modal:**  
   Displays a confirmation prompt before finalizing the order.
 
@@ -186,7 +188,7 @@ Present on all pages, the global header includes:
 - **Login/Signup Modals:**  
   Handled on the Landing/Dashboard page.
 - **Buy Order Modal & Order Confirmation Modal:**  
-  For initiating and confirming orders.
+  For initiating and confirming orders (including portfolio selection).
 - **Watchlist Deletion Confirmation Modal:**  
   Confirms deletion of an entire watchlist.
 - **Global Notifications/Toasts:**  
@@ -210,11 +212,9 @@ All pages and modals are designed to be responsive and maintain usability across
 
 - **Modal Flows:**
   - Authentication (Login/Signup)
-  - Buy Order (immediate and scheduled/limit orders)
+  - Buy Order (immediate and scheduled/limit orders with portfolio selection)
   - Order Confirmation
   - Watchlist Deletion
 
 - **Global Navigation:**
   Includes a stock search bar with autocomplete and an Explore button for quick access.
-
-This documentation mirrors the Splitwise frontend API documentation format and covers all routes, modals, and UI flows in the GetRichQwik Robinhood clone. Adjust and extend this guide as features evolve and as our Redux state or API requirements change.
