@@ -1,9 +1,8 @@
 
-![Untitled (1)](https://github.com/user-attachments/assets/4ee6bf80-f1e5-4422-ba5a-3ed80f398882)
+[Untitled.pdf](https://github.com/user-attachments/files/18975338/Untitled.pdf)
 
 
 ``` SQL
-
 
 Table users {
   id int [pk, increment]
@@ -15,7 +14,6 @@ Table users {
   hashed_password text [not null]
   created_at timestamp [default: `CURRENT_TIMESTAMP`]
   updated_at timestamp [default: `CURRENT_TIMESTAMP`]
-  deleted_at timestamp [null]
 
   Note: 'User authentication and profile data'
 }
@@ -27,7 +25,6 @@ Table portfolios {
   portfolio_balance decimal(15,2) [default: 0.00]
   created_at timestamp [default: `CURRENT_TIMESTAMP`]
   updated_at timestamp [default: `CURRENT_TIMESTAMP`]
-  deleted_at timestamp [null]
 
   Note: 'A user can have multiple portfolios with separate cash balances'
 }
@@ -55,10 +52,8 @@ Table holdings {
   portfolio_id int [not null, ref: > portfolios.id]
   stock_id int [not null, ref: > stocks.id]
   quantity decimal(15,4) [not null]
-  average_purchase_price decimal(10,2) [not null]
   created_at timestamp [default: `CURRENT_TIMESTAMP`]
   updated_at timestamp [default: `CURRENT_TIMESTAMP`]
-  deleted_at timestamp [null]
 
   indexes {
     (portfolio_id, stock_id) [unique]
@@ -73,7 +68,6 @@ Table watchlists {
   name varchar(100) [not null]
   created_at timestamp [default: `CURRENT_TIMESTAMP`]
   updated_at timestamp [default: `CURRENT_TIMESTAMP`]
-  deleted_at timestamp [null]
 
   Note: 'Stores user watchlists'
 }
@@ -95,18 +89,28 @@ Table orders {
   id int [pk, increment]
   portfolio_id int [not null, ref: > portfolios.id]
   stock_id int [not null, ref: > stocks.id]
-  order_type varchar(10) [not null, note: 'buy or sell']    // Consider adding a check constraint for allowed values
+  order_type order_type_enum [not null, note: 'buy or sell']
   quantity decimal(15,4) [not null]
   target_price decimal(10,2) [null]  // For scheduled orders; null for immediate orders
   scheduled_time timestamp [null]      // If provided, indicates a future scheduled order
-  status varchar(20) [default: 'pending', note: 'pending, executed, cancelled']  // Check constraint can enforce valid statuses
+  status order_status_enum [default: 'pending', note: 'pending, executed, cancelled']
   executed_price decimal(10,2) [null]  // Recorded when the order is executed
   created_at timestamp [default: `CURRENT_TIMESTAMP`]
   updated_at timestamp [default: `CURRENT_TIMESTAMP`]
   executed_at timestamp [null]        // When the order was actually filled
-  deleted_at timestamp [null]
 
   Note: 'Unified table for both immediate transactions and scheduled orders'
+}
+
+Enum order_type_enum {
+  buy
+  sell
+}
+
+Enum order_status_enum {
+  pending
+  executed
+  cancelled
 }
 
 
