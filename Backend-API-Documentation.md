@@ -47,7 +47,7 @@ Returns details of the currently logged-in user.
 - **Require Authentication:** Yes
 - **Request:**
   - **Method:** GET  
-  - **Route:** `/api/session/current`  
+  - **Route:** `/api/auth/current`  
   - **Body:** None
 - **Successful Response (User Logged In):**
   - **Status Code:** 200  
@@ -83,7 +83,7 @@ Authenticates a user with valid credentials and returns user details.
 - **Require Authentication:** No  
 - **Request:**
   - **Method:** POST  
-  - **Route:** `/api/session/login`  
+  - **Route:** `/api/auth/login`  
   - **Headers:** `Content-Type: application/json`  
   - **Body:**
     ```json
@@ -134,7 +134,7 @@ Creates a new user account, logs the user in, and returns the new user details.
 - **Require Authentication:** No  
 - **Request:**
   - **Method:** POST  
-  - **Route:** `/api/session/signup`  
+  - **Route:** `/api/auth/signup`  
   - **Headers:** `Content-Type: application/json`  
   - **Body:**
     ```json
